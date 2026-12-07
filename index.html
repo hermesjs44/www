@@ -1619,5 +1619,30 @@
             }, 4000);
         };
     </script>
+<button id="btnInstalar" style="display:none;">Instalar App</button>
+
+<script>
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('sw.js');
+  }
+
+  let eventoInstalacion;
+  const btnInstalar = document.getElementById('btnInstalar');
+
+  window.addEventListener('beforeinstallprompt', (e) => {
+    e.preventDefault();
+    eventoInstalacion = e;
+    btnInstalar.style.display = 'block';
+  });
+
+  btnInstalar.addEventListener('click', () => {
+    if (eventoInstalacion) {
+      eventoInstalacion.prompt();
+      eventoInstalacion.userChoice.then(() => {
+        btnInstalar.style.display = 'none';
+      });
+    }
+  });
+</script>
 </body>
 </html>
